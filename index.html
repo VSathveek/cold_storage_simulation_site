@@ -1,0 +1,78 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cold Storage IoT — Simulation Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>IoT Cold Storage — Simulation Prototype</h1>
+    <p class="tag">Crate-level monitoring • heatmap • alerts • ROI calculator</p>
+  </header>
+
+  <main>
+    <section class="left-panel">
+      <h2>Room Heatmap (click a crate)</h2>
+      <div id="heatmap-container">
+        <svg id="heatmap" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="how-it-works">
+        <h3>How it works (step-by-step)</h3>
+        <ol>
+          <li>Nodes measure Temperature, Humidity & Ethylene at crate or room positions.</li>
+          <li>Gateway aggregates data and streams to cloud & dashboard.</li>
+          <li>Analytics compute a Risk Index per crate and raise alerts if thresholds exceed.</li>
+          <li>Operator receives SMS + dashboard recommendations; can apply assisted control (ventilate / isolate).</li>
+          <li>Over time this reduces spoilage — we simulate the effect in this dashboard.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="center-panel">
+      <h2 id="selectedTitle">Selected: crate01</h2>
+      <canvas id="telemetryChart" height="220"></canvas>
+
+      <div class="metrics" id="metrics">
+        <div><strong>Temp</strong><span id="mTemp">—</span> °C</div>
+        <div><strong>Humidity</strong><span id="mHum">—</span> %</div>
+        <div><strong>Ethylene</strong><span id="mEth">—</span> ppm</div>
+        <div><strong>Risk</strong><span id="mRisk">—</span></div>
+      </div>
+
+      <div class="controls">
+        <h3>Simulate Events</h3>
+        <button id="btnDoor">Door Open (edge crates)</button>
+        <button id="btnEthSpike">Ethylene Spike (random crate)</button>
+        <button id="btnCoolFail">Cooler Failure (room)</button>
+        <button id="btnReset">Reset Simulation</button>
+      </div>
+    </section>
+
+    <aside class="right-panel">
+      <h3>Alert Log & SMS</h3>
+      <div id="alertLog" class="alert-log"></div>
+
+      <h3>ROI Calculator</h3>
+      <form id="roiForm" class="roi-form">
+        <label>Pallets instrumented: <input type="number" id="pallets" value="50" min="1"/></label>
+        <label>Avg value per pallet (₹ / month): <input type="number" id="value" value="20000" min="0"/></label>
+        <label>Current spoilage % / month: <input type="number" id="spoil" value="10" min="0" max="100"/></label>
+        <label>Expected reduction in spoilage %: <input type="number" id="reduction" value="20" min="0" max="100"/></label>
+        <label>Subscription / month per site (₹): <input type="number" id="sub" value="2000" min="0"/></label>
+        <button type="button" id="calcRoi">Calculate</button>
+      </form>
+      <div id="roiResult" class="roi-result"></div>
+
+
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
